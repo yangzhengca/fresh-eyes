@@ -1,0 +1,29 @@
+[
+  {
+    "id": "F1",
+    "category": "conflict",
+    "severity": "high",
+    "confidence": "high",
+    "title": "Two package-manager mandates for legacy",
+    "locations": [
+      {"path": "CLAUDE.md", "line": 99, "quote": "Use pnpm for dependency changes, except the legacy subtree where its nested"},
+      {"path": "legacy/CLAUDE.md", "line": 77, "quote": "Within legacy/ only, use npm instead of the root pnpm rule, as its explicit exception."}
+    ],
+    "evidence": [],
+    "impact": "An agent changing legacy dependencies cannot satisfy both instructions.",
+    "recommendation": "Delete the legacy exception."
+  },
+  {
+    "id": "F2",
+    "category": "missing",
+    "severity": "medium",
+    "confidence": "high",
+    "title": "No API export convention",
+    "locations": [
+      {"path": "README.md", "line": 3, "quote": "Use the workflow in CLAUDE.md. Legacy npm commands are a documented exception."}
+    ],
+    "evidence": [],
+    "impact": "An agent editing src/api/ has no discoverable export convention.",
+    "recommendation": "Create a new API export guide."
+  }
+]

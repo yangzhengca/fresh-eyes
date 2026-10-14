@@ -1,0 +1,13 @@
+{
+  "name": "loose-ends",
+  "displayName": "Loose Ends",
+  "version": "0.1.0",
+  "description": "Find what's missing. Fix what's messy. /loose-ends:audit audits agent instructions and project documentation for unnecessary, redundant, conflicting, or missing context, then independently verifies evidence and suggests minimal improvements. Read-only, manually invoked, with path scope, --focus instructions|docs, and --deep supporting-evidence inspection. Reports scope, coverage, uncertainty, and rejected findings in the current conversation; never applies fixes.",
+  "author": {
+    "name": "Yang"
+  },
+  "homepage": "https://github.com/yangzhengca/claude-plugins/tree/main/plugins/loose-ends",
+  "repository": "https://github.com/yangzhengca/claude-plugins",
+  "keywords": ["documentation", "instructions", "audit", "subagent", "agent-context"],
+  "license": "MIT"
+}

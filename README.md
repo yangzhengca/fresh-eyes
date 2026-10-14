@@ -287,7 +287,66 @@ ponytail's; this plugin repackages the core as Claude Code slash commands.
 
 ---
 
+# Loose Ends 🧶
+
+**Find what's missing. Fix what's messy.**
+
+A read-only documentation audit for coding agents. An independent auditor
+looks for unnecessary, redundant, conflicting, or missing context; a second
+agent reopens sources and tests each candidate against scope, precedence, and
+counterevidence. The result is a concise report and minimal optimization plan
+in your current conversation. No files are modified.
+
+## Install
+
+```text
+/plugin marketplace add yangzhengca/claude-plugins   # if not already added
+/plugin install loose-ends@yangzhengca
+```
+
+Available from the marketplace after this version is merged. For local testing,
+run `claude --plugin-dir ./plugins/loose-ends` from this repository.
+
+## Usage
+
+```text
+/loose-ends:audit                          # full repository audit
+/loose-ends:audit src/auth                 # partial scope, including ancestor instructions
+/loose-ends:audit --focus instructions     # agent instructions only
+/loose-ends:audit --focus docs             # agent-relevant project documentation
+/loose-ends:audit --deep                   # broader code/config evidence inspection
+/loose-ends:audit src/auth --focus docs --deep
+```
+
+### The report
+
+Each finding has a stable ID, category, severity, confidence, checked
+`file:line` quotations, supporting evidence, agent impact, and a minimal
+recommendation. Findings are **confirmed** or **needs confirmation**;
+**rejected** IDs and counterevidence remain in the verification summary.
+Reports include scope/mode/focus, inspected-file counts, skipped/sampled areas,
+and a prioritized optimization plan. They distinguish confirmed broken
+references from suspected undocumented policy and can return zero findings.
+No readiness score or measured performance claims. Follow up with “Fix F1
+and F3” in the same session to request changes as a separate task.
+
+Both agents use only Read/Glob/Grep. The command uses read-only path metadata
+checks to exclude symlinks; sensitive files, external imports, and user-global
+configuration are never read. No hooks, automatic fixes, project-script
+execution, or external uploads. See the [Loose Ends README](plugins/loose-ends/README.md)
+for the boundary policy, argument rules, example report, and validation commands.
+
+## What's in the box
+
+| Path | What it is |
+| --- | --- |
+| `plugins/loose-ends/commands/audit.md` | `/loose-ends:audit`: scope, delegation, verification, reporting |
+| `plugins/loose-ends/agents/loose-ends-auditor.md` | Independent read-only auditor and coverage inventory |
+| `plugins/loose-ends/agents/loose-ends-verifier.md` | Independent source/precedence/counterevidence verifier |
+
+---
+
 # License
 
-Both plugins are MIT-licensed — see [LICENSE](LICENSE), which also carries the
+All plugins are MIT-licensed — see [LICENSE](LICENSE), which also carries the
 copyright notice for the portions adapted from ponytail.

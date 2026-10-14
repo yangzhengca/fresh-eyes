@@ -14,6 +14,11 @@
       "name": "lazy-bones",
       "source": "./plugins/lazy-bones",
       "description": "The best code is the code never written. /lazy-bones:yagni switches the session into lazy senior dev mode — a YAGNI decision ladder (skip it → reuse it → stdlib → native → installed dep → one line → minimum code) enforced on every coding task, with lite/full/ultra intensity levels, never lazy about validation, error handling, security, or accessibility. /lazy-bones:review reviews a diff (staged, unstaged, whole branch, or a GitHub PR via --pr <number>) for over-engineering only — one tagged line per finding and a net-lines-cut score. /lazy-bones:audit scans the repo (or a path) for over-engineering and returns a ranked report of what to delete, simplify, or replace with stdlib/native equivalents. Adapted from DietrichGebert/ponytail (MIT)."
+    },
+    {
+      "name": "loose-ends",
+      "source": "./plugins/loose-ends",
+      "description": "Find what's missing. Fix what's messy. /loose-ends:audit audits agent instructions and project documentation for unnecessary, redundant, conflicting, or missing context, then independently verifies evidence and suggests minimal improvements. Read-only, manually invoked, with path scope, --focus instructions|docs, and --deep supporting-evidence inspection. Reports scope, coverage, uncertainty, and rejected findings in the current conversation; never applies fixes."
     }
   ]
 }
